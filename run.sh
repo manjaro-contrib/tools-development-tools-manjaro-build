@@ -14,7 +14,7 @@ declare -r LOGDEST="/build/makepkglogs"
 declare -r PKGCACHE="/build/pkgcache"
 declare -r MAKEFLAGS="-j$(nproc)"
 
-declare EXISTING="$(docker ps -a | grep manjaro-build | cut -d' ' -f1)"
+declare EXISTING="$(docker ps -a | grep manjarolinux/build | cut -d' ' -f1)"
 declare -r EXISTING
 
 if [ ! "${EXISTING}" ]; then
@@ -30,7 +30,7 @@ if [ ! "${EXISTING}" ]; then
 		-v "${LOGDEST:-$BUILDDIR/makepkglogs}":/build/makepkglogs:rw \
 		-v "${PKGCACHE:-$BUILDDIR/pkgcache}":/pkgcache:rw \
 		-v "${GPGDIR:=$BUILDDIR/gpg}":/gpg:ro \
-		jonathonf/manjaro-build
+		manjarolinux/build
 else
 	docker start "${EXISTING}"
 	docker attach "${EXISTING}"
