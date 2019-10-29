@@ -21,9 +21,9 @@ for package in /build/packages/*.pkg.tar.xz; do
 	rm -f /pkgcache/"$package"
 done
 
-if [ ! -r /build/packages/packages.db.tar.gz ]; then
+if [ ! -r /build/packages/packages.db.tar.xz ]; then
 	echo "Initialising local package repository..."
-	sudo -u builder repo-add /build/packages/packages.db.tar.gz
+	sudo -u builder repo-add /build/packages/packages.db.tar.xz
 fi
 
 countries="Germany"
@@ -59,7 +59,7 @@ fi
 echo "Building package..."
 sudo -u builder script -q -c "/usr/bin/makepkg --log --noconfirm --noprogressbar --sign -Csfc" /dev/null
 
-#echo "Updating local package repository..."
-#sudo -u builder GLOBEXCLUDE='*git*' /usr/bin/repo-add -n -R -s --key "$GPGKEY" \
-#  /build/packages/packages.db.tar.xz \
-#  /build/packages/*.pkg.tar.xz
+echo "Updating local package repository..."
+sudo -u builder GLOBEXCLUDE='*git*' /usr/bin/repo-add -n -R -s --key "$GPGKEY" \
+  /build/packages/packages.db.tar.xz \
+  /build/packages/*.pkg.tar.xz
