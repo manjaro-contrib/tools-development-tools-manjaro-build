@@ -1,3 +1,2 @@
-#!/usr/bin/bash
-
-/usr/bin/su -c /opt/manjaro/packages/kde-unstable/build-lists.sh - builder
+#!/bin/bash
+/bin/su -c /opt/manjaro/packages/kde-unstable/build-lists.sh - builder
