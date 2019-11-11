@@ -1,4 +1,7 @@
 #!/bin/bash
+
+export COMPOSE_INTERACTIVE_NO_CLI=1
+
 set -euo pipefail
 set -x
 
@@ -7,7 +10,7 @@ declare -r GPGKEY=""
 
 declare -r BUILDDIR="${PWD}"
 declare -r GPGDIR="${HOME}/.gnupg"
-declare -r PKGDEST="/build/packages/kde-git"
+declare -r PKGDEST="/build/packages"
 declare -r SRCDEST="/build/sources"
 declare -r SRCPKGDEST="/build/srcpackages"
 declare -r LOGDEST="/build/makepkglogs"
@@ -18,13 +21,13 @@ declare EXISTING="$(docker ps -a | grep manjarolinux/build | cut -d' ' -f1)"
 declare -r EXISTING
 
 if [ ! "${EXISTING}" ]; then
-	docker run --rm -it \
+	docker run --rm \
 		-e PACKAGER="${PACKAGER}" \
 		-e GPGKEY="${GPGKEY}" \
-		-e BRANCH="${BRANCH:-unstable}" \
+		-e BRANCH="${BRANCH:-stable}" \
 		-e MAKEFLAGS="${MAKEFLAGS}" \
 		-v "${BUILDDIR}":/build:rw \
-		-v "${PKGDEST:-$BUILDDIR/packages/kde-git}":/build/packages/kde-git:rw \
+		-v "${PKGDEST:-$BUILDDIR/packages}":/build/packages:rw \
 		-v "${SRCDEST:-$BUILDDIR/sources}":/build/sources:rw \
 		-v "${SRCPKGDEST:-$BUILDDIR/srcpackages}":/build/srcpackages:rw \
 		-v "${LOGDEST:-$BUILDDIR/makepkglogs}":/build/makepkglogs:rw \
