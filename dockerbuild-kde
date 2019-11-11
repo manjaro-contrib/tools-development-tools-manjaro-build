@@ -1,5 +1,4 @@
 #!/bin/bash
-
 export COMPOSE_INTERACTIVE_NO_CLI=1
 
 set -euo pipefail
