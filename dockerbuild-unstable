@@ -2,8 +2,8 @@
 set -euo pipefail
 set -x
 
-declare -r PACKAGER="Philip Müller <philm@manjaro.org>"
-declare -r GPGKEY="philm"
+declare -r PACKAGER="Manjaro Build Server <build@manjaro.org>"
+declare -r GPGKEY=""
 
 declare -r BUILDDIR="${PWD}"
 declare -r GPGDIR="${HOME}/.gnupg"
