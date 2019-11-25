@@ -18,7 +18,7 @@ declare EXISTING="$(docker ps -a | grep manjarolinux/build-unstable | cut -d' ' 
 declare -r EXISTING
 
 if [ ! "${EXISTING}" ]; then
-	docker run --rm -it \
+	docker run --rm \
 		-e PACKAGER="${PACKAGER}" \
 		-e GPGKEY="${GPGKEY}" \
 		-e BRANCH="${BRANCH:-unstable}" \
