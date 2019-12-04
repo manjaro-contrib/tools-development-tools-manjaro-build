@@ -33,6 +33,9 @@ else
 	pacman-mirrors -c"$countries"
 fi
 
+# update pkgver if PKGBUILD contains a pkgver()
+[[ $(grep 'pkgver()' PKGBUILD) ]] && makepkg -do
+
 source PKGBUILD
 repo_version=$(pacman -Siy "${pkgname}" | grep "Version" | cut -d":" -f2 | tr -d '[:space:]' || echo "0")
 package_version="${pkgver}-${pkgrel}"
