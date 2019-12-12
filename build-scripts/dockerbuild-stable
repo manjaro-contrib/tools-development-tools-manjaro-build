@@ -2,7 +2,7 @@
 set -euo pipefail
 set -x
 
-declare -r PACKAGER="mjr-build-server <build@manjaro.org>"
+declare -r PACKAGER="Manjaro Build Server <build@manjaro.org>"
 declare -r GPGKEY=""
 
 declare -r BUILDDIR="${PWD}"
@@ -18,7 +18,7 @@ declare EXISTING="$(docker ps -a | grep manjarolinux/build | cut -d' ' -f1)"
 declare -r EXISTING
 
 if [ ! "${EXISTING}" ]; then
-	docker run --rm -it \
+	docker run --rm \
 		-e PACKAGER="${PACKAGER}" \
 		-e GPGKEY="${GPGKEY}" \
 		-e BRANCH="${BRANCH:-stable}" \

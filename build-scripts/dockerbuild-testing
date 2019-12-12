@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+set -x
+
+declare -r PACKAGER="Manjaro Build Server <build@manjaro.org>"
+declare -r GPGKEY=""
+
+declare -r BUILDDIR="${PWD}"
+declare -r GPGDIR="${HOME}/.gnupg"
+declare -r PKGDEST="/build/packages"
+declare -r SRCDEST="/build/sources"
+declare -r SRCPKGDEST="/build/srcpackages"
+declare -r LOGDEST="/build/makepkglogs"
+declare -r PKGCACHE="/build/pkgcache"
+declare -r MAKEFLAGS="-j$(nproc)"
+
+declare EXISTING="$(docker ps -a | grep manjarolinux/build-testing | cut -d' ' -f1)"
+declare -r EXISTING
+
+if [ ! "${EXISTING}" ]; then
+	docker run --rm \
+		-e PACKAGER="${PACKAGER}" \
+		-e GPGKEY="${GPGKEY}" \
+		-e BRANCH="${BRANCH:-testing}" \
+		-e MAKEFLAGS="${MAKEFLAGS}" \
+		-v "${BUILDDIR}":/build:rw \
+		-v "${PKGDEST:-$BUILDDIR/packages}":/build/packages:rw \
+		-v "${SRCDEST:-$BUILDDIR/sources}":/build/sources:rw \
+		-v "${SRCPKGDEST:-$BUILDDIR/srcpackages}":/build/srcpackages:rw \
+		-v "${LOGDEST:-$BUILDDIR/makepkglogs}":/build/makepkglogs:rw \
+		-v "${PKGCACHE:-$BUILDDIR/pkgcache}":/pkgcache:rw \
+		-v "${GPGDIR:=$BUILDDIR/gpg}":/gpg:ro \
+		manjarolinux/build-testing
+else
+	docker start "${EXISTING}"
+	docker attach "${EXISTING}"
+fi

@@ -1,6 +1,6 @@
 FROM manjarolinux/base:latest
 
-RUN pacman-mirrors -c all && \
+RUN pacman-mirrors -c Germany -a -B unstable && \
     pacman -Syuu --noconfirm --noprogressbar --needed base-devel && \
     pacman -Scc --noconfirm --noprogressbar && \
     rm -fr /var/cache/pacman/pkg/* && \
