@@ -36,14 +36,17 @@ fi
 # update pkgver if PKGBUILD contains a pkgver()
 source PKGBUILD
 [[ "${makedepends[@]}" =~ 'git' ]] && pacman --noconfirm --noprogressbar -Sy git
-[[ $(grep 'pkgver()' PKGBUILD) ]] && sudo -u builder script -q -c "/usr/bin/makepkg -do" /dev/null
+if [ $(grep 'pkgver()' PKGBUILD) ]; then
+    sudo -u builder script -q -c "/usr/bin/makepkg -do" /dev/null
+    source PKGBUILD
+fi
 
 repo_version=$(pacman -Siy "${pkgname}" | grep "Version" | cut -d":" -f2 | tr -d '[:space:]' || echo "0")
 package_version="${pkgver}-${pkgrel}"
 newenough="$(vercmp $repo_version $package_version)"
 if [ $newenough -ge 0 ]; then
-        echo "Nothing to do, repo version is same or newer."
-        exit 0
+    echo "Nothing to do, repo version is same or newer."
+    exit 0
 fi
 
 echo "Importing any valid PGP keys..."
