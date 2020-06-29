@@ -17,7 +17,7 @@ if [ ! -z "${GPGKEY:-}" ]; then
 fi
 
 # Clean package cache to avoid rebuilding issues
-for package in /build/packages/*.pkg.tar.xz; do
+for package in /build/packages/*.pkg.tar.*; do
 	rm -f /pkgcache/"$package"
 done
 
@@ -66,4 +66,4 @@ sudo -u builder script -q -c "/usr/bin/makepkg --log --noconfirm --noprogressbar
 echo "Updating local package repository..."
 sudo -u builder GLOBEXCLUDE='*git*' /usr/bin/repo-add -n -R -s --key "$GPGKEY" \
   /build/packages/packages.db.tar.xz \
-  /build/packages/*.pkg.tar.xz
+  /build/packages/*.pkg.tar.*
