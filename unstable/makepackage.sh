@@ -9,11 +9,11 @@ sudo -u builder gpg --list-keys >/dev/null
 export CARCH=x86_64
 
 if [ ! -z "${PACKAGER:-}" ]; then
-	sed -i "122cPACKAGER=\"$PACKAGER\"" /etc/makepkg.conf
+	sed -i "123cPACKAGER=\"$PACKAGER\"" /etc/makepkg.conf
 fi
 
 if [ ! -z "${GPGKEY:-}" ]; then
-	sed -i "124cGPGKEY=\"$GPGKEY\"" /etc/makepkg.conf
+	sed -i "125cGPGKEY=\"$GPGKEY\"" /etc/makepkg.conf
 fi
 
 # Clean package cache to avoid rebuilding issues
