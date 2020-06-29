@@ -18,12 +18,12 @@ RUN rm -f /etc/locale.conf && \
 RUN /usr/bin/useradd -m builder && \
     echo 'builder ALL=(root) NOPASSWD:/usr/bin/pacman' > /etc/sudoers.d/makepkg
 
-RUN sed -i '44cMAKEFLAGS="-j$(($(nproc) + 1))"' /etc/makepkg.conf && \
-    sed -i '114cPKGDEST=/build/packages'        /etc/makepkg.conf && \
-    sed -i '116cSRCDEST=/build/sources'         /etc/makepkg.conf && \
-    sed -i '118cSRCPKGDEST=/build/srcpackages'  /etc/makepkg.conf && \
-    sed -i '120cLOGDEST=/build/makepkglogs'     /etc/makepkg.conf && \
-    sed -i '132cCOMPRESSXZ=(xz -c -z -T0 -)'    /etc/makepkg.conf
+RUN sed -i '115cPKGDEST=/build/packages'                    /etc/makepkg.conf && \
+    sed -i '117cSRCDEST=/build/sources'                     /etc/makepkg.conf && \
+    sed -i '119cSRCPKGDEST=/build/srcpackages'              /etc/makepkg.conf && \
+    sed -i '121cLOGDEST=/build/makepkglogs'                 /etc/makepkg.conf && \
+    sed -i '134cCOMPRESSZST=(zstd -c -T0 --ultra -20 -)'    /etc/makepkg.conf && \
+    sed -i "145cPKGEXT=\'.pkg.tar.zst\'"                    /etc/makepkg.conf
 
 RUN sed -i "/\[core\]/ { N; s|\[core\]\n|\
 \[packages\]\n\
