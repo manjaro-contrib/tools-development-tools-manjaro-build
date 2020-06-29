@@ -23,7 +23,7 @@ RUN sed -i '115cPKGDEST=/build/packages'                    /etc/makepkg.conf &&
     sed -i '119cSRCPKGDEST=/build/srcpackages'              /etc/makepkg.conf && \
     sed -i '121cLOGDEST=/build/makepkglogs'                 /etc/makepkg.conf && \
     sed -i '134cCOMPRESSZST=(zstd -c -T0 --ultra -20 -)'    /etc/makepkg.conf && \
-    sed -i '146cPKGEXT=\'.pkg.tar.zst\''                    /etc/makepkg.conf
+    sed -i "146cPKGEXT=\'.pkg.tar.zst\'"                    /etc/makepkg.conf
 
 RUN sed -i "/\[core\]/ { N; s|\[core\]\n|\
 \[packages\]\n\
