@@ -34,13 +34,11 @@ else
 fi
 
 # update pkgver if PKGBUILD contains a pkgver()
-if [ $(grep 'pkgver()' PKGBUILD) ]; then
+[[ $(grep 'pkgver()' PKGBUILD) ]] && {
     source PKGBUILD
-    if [ "${makedepends[@]}" =~ 'git' ]; then
-        pacman --noconfirm --noprogressbar -Sy git
-    fi
+    [[ "${makedepends[@]}" =~ 'git' ]] && pacman --noconfirm --noprogressbar -Sy git
     sudo -u builder script -q -c "/usr/bin/makepkg -do" /dev/null
-fi
+    }
 
 source PKGBUILD
 repo_version=$(pacman -Siy "${pkgname}" | grep "Version" | cut -d":" -f2 | tr -d '[:space:]' || echo "0")
