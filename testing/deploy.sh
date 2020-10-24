@@ -1,5 +1,5 @@
 #!/bin/bash
-DOCKER_USER=philmmjr
+DOCKER_USER=$1
 DOCKER_ORGANIZATION=manjarolinux
 DOCKER_IMAGE=build-testing
 

@@ -49,12 +49,12 @@ if [ $newenough -ge 0 ]; then
     exit 0
 fi
 
-echo "Importing any valid PGP keys..."
-if [ ! -z "${validpgpkeys:-}" ]; then
-	for key in "${validpgpkeys[@]}"; do
-	        sudo -u builder gpg --recv-key "$key"
-	done
-fi
+#echo "Importing any valid PGP keys..."
+#if [ ! -z "${validpgpkeys:-}" ]; then
+#	for key in "${validpgpkeys[@]}"; do
+#	        sudo -u builder gpg --recv-key "$key"
+#	done
+#fi
 
 pacman --noconfirm --noprogressbar -Syyu
 
