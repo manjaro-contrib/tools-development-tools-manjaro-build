@@ -8,6 +8,9 @@ RUN pacman-mirrors -c Germany -a -B unstable && \
 
 RUN rm -fr /var/cache/pacman/pkg
 
+ADD gpg-keys /gpg-keys
+RUN gpg --recv-key $(cat gpg-keys/*)
+
 RUN rm -f /etc/locale.conf && \
     echo "LANG=en_US.UTF-8" > /etc/locale.conf && \
     rm -f /etc/locale.gen && \
