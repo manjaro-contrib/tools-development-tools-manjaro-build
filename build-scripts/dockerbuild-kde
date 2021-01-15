@@ -14,7 +14,7 @@ declare -r SRCDEST="/build/sources"
 declare -r SRCPKGDEST="/build/srcpackages"
 declare -r LOGDEST="/build/makepkglogs"
 declare -r PKGCACHE="/build/pkgcache"
-declare -r MAKEFLAGS="-j$(nproc)"
+declare -r MAKEFLAGS="-j$(($(nproc)+1))"
 
 declare EXISTING="$(docker ps -a | grep manjarolinux/build | cut -d' ' -f1)"
 declare -r EXISTING
