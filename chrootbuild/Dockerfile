@@ -17,9 +17,6 @@ RUN rm -f /etc/locale.conf && \
 RUN useradd -d /builder -m builder && \
     echo "builder ALL=(ALL) NOPASSWD: ALL" >>/etc/sudoers
 
-ADD gpg-keys /gpg-keys
-RUN sudo -u builder gpg --recv-key $(cat gpg-keys/*)
-
 RUN rm /usr/sbin/pinentry && \
     ln -s /usr/sbin/pinentry-curses /usr/sbin/pinentry
 
